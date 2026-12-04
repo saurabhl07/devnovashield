@@ -32,7 +32,7 @@ export const AiFirstApproach = () => {
             className="relative border-t border-[var(--ns-border)] bg-gradient-to-b from-[#0a0e27] to-[#080c1f] py-16 md:py-24 overflow-hidden"
         >
             <div className="pointer-events-none absolute inset-0">
-                <div className="absolute right-0 top-1/2 h-[min(420px,70vw)] w-[min(420px,70vw)] -translate-y-1/2 translate-x-1/4 rounded-full bg-violet-600/12 blur-[100px]" />
+                <div className="absolute right-0 top-1/2 h-[min(420px,70vw)] w-[min(420px,70vw)] -translate-y-1/2 translate-x-1/4 rounded-full bg-cyan-500/10 blur-[100px]" />
             </div>
 
             <Container className="relative z-10 max-w-[1400px]">
@@ -43,14 +43,14 @@ export const AiFirstApproach = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.45 }}
                     >
-                        <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-sm font-medium text-violet-200/95">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3 py-1.5 text-sm font-medium text-cyan-200">
                             <Bot className="h-4 w-4 shrink-0" aria-hidden />
                             Custom AI automation
                         </div>
 
                         <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-[2.35rem] leading-[1.15]">
                             AI automation built around{" "}
-                            <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
                                 your business
                             </span>
                         </h2>

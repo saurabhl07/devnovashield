@@ -20,7 +20,7 @@ const testimonials = [
 
 export const Testimonials = () => {
     return (
-        <section id="testimonials" className="py-20 md:py-24">
+        <section id="testimonials" className="bg-[#0d1225]/50 py-20 md:py-24">
             <Container className="max-w-[1400px]">
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}

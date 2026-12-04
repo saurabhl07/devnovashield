@@ -9,15 +9,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-    { name: "Home", href: "/" },
-    { name: "AI-first", href: "/#ai-first" },
     { name: "Services", href: "/#summary" },
-    { name: "Portfolio", href: "/#portfolio" },
+    { name: "Work", href: "/#portfolio" },
     { name: "Process", href: "/#delivery" },
-    { name: "Use cases", href: "/#use-cases" },
-    { name: "Stories", href: "/#testimonials" },
-    { name: "Why dev.nova", href: "/#why-choose" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Why us", href: "/#why-choose" },
 ];
 
 export const Navbar = () => {
@@ -52,7 +47,7 @@ export const Navbar = () => {
                         </span>
                     </Link>
 
-                    <nav className="hidden items-center gap-7 lg:flex">
+                    <nav className="hidden items-center gap-8 lg:flex">
                         {navItems.map((item) => (
                             <Link
                                 key={item.name}

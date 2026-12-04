@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { motion } from "framer-motion";
+import { ArrowRight, Blocks, Bot, Compass, GitBranch, MonitorSmartphone, Plug } from "lucide-react";
 
 const services = [
     {
@@ -11,7 +12,7 @@ const services = [
         description:
             "Workshops, user journeys, and crisp requirements so engineering starts with clarity.",
         tag: "Strategy",
-        icon: "🧭",
+        icon: Compass,
     },
     {
         id: "mvp",
@@ -19,7 +20,7 @@ const services = [
         description:
             "End-to-end delivery — UX, APIs, and deployable software you can put in users’ hands.",
         tag: "Build",
-        icon: "⚙️",
+        icon: Blocks,
     },
     {
         id: "ai-automation",
@@ -27,7 +28,7 @@ const services = [
         description:
             "Custom workflows, copilots, and intelligent agents designed around your processes, data, tools, and approval rules.",
         tag: "AI Systems",
-        icon: "🤖",
+        icon: Bot,
     },
     {
         id: "platform",
@@ -35,7 +36,7 @@ const services = [
         description:
             "Scalable foundations, third-party APIs, and developer tooling that stays maintainable.",
         tag: "Systems",
-        icon: "🔌",
+        icon: Plug,
     },
     {
         id: "dx",
@@ -43,13 +44,21 @@ const services = [
         description:
             "Docs, CI/CD, previews, and standards so your team ships confidently after handoff.",
         tag: "Enablement",
-        icon: "📦",
+        icon: GitBranch,
+    },
+    {
+        id: "web-commerce",
+        title: "Websites & commerce",
+        description:
+            "High-quality marketing sites, customer portals, and ecommerce experiences designed to convert and scale.",
+        tag: "Digital Experience",
+        icon: MonitorSmartphone,
     },
 ];
 
 export const Services = () => {
     return (
-        <section id="summary" className="py-20 md:py-24 border-t border-[var(--ns-border)]">
+        <section id="summary" className="border-t border-[var(--ns-border)] bg-[#0d1225]/55 py-20 md:py-24">
             <Container className="max-w-[1400px]">
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
@@ -75,14 +84,28 @@ export const Services = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.08 }}
-                            className="group relative rounded-2xl border border-white/[0.08] bg-[#141b2d] p-8 hover:border-violet-500/35 transition-colors shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+                            className={`group relative overflow-hidden rounded-2xl border p-8 transition-all hover:-translate-y-1 ${
+                                service.id === "ai-automation"
+                                    ? "border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.09] via-[#141b2d] to-violet-500/[0.08] hover:border-cyan-300/45"
+                                    : "border-white/[0.07] bg-[#141b2d]/90 hover:border-violet-400/30"
+                            }`}
                         >
                             <div className="flex items-start gap-4">
-                                <div className="relative shrink-0 w-14 h-14 rounded-xl bg-violet-500/15 flex items-center justify-center text-2xl border border-violet-500/20">
-                                    <span>{service.icon}</span>
+                                <div
+                                    className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border ${
+                                        service.id === "ai-automation"
+                                            ? "border-cyan-300/25 bg-cyan-400/10 text-cyan-300"
+                                            : "border-violet-500/20 bg-violet-500/10 text-violet-300"
+                                    }`}
+                                >
+                                    <service.icon className="h-6 w-6" aria-hidden />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-violet-300/90">
+                                    <span
+                                        className={`text-xs font-semibold uppercase tracking-wider ${
+                                            service.id === "ai-automation" ? "text-cyan-300" : "text-violet-300/90"
+                                        }`}
+                                    >
                                         {service.tag}
                                     </span>
                                     <h3 className="mt-1 text-xl font-bold text-white group-hover:text-violet-200 transition-colors">
@@ -95,18 +118,14 @@ export const Services = () => {
                             </div>
                             <Link
                                 href="#contact"
-                                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-fuchsia-300 transition-colors"
+                                className={`mt-6 inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                                    service.id === "ai-automation"
+                                        ? "text-cyan-300 hover:text-cyan-200"
+                                        : "text-violet-300 hover:text-fuchsia-300"
+                                }`}
                             >
                                 Start a conversation
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                                    <path
-                                        d="M6 12L10 8L6 4"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                <ArrowRight className="h-4 w-4" aria-hidden />
                             </Link>
                         </motion.article>
                     ))}

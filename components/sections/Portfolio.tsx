@@ -183,7 +183,7 @@ export const Portfolio = () => {
     };
 
     return (
-        <section id="portfolio" className="border-t border-[var(--ns-border)] py-20 md:py-24">
+        <section id="portfolio" className="border-t border-[var(--ns-border)] bg-[#070b1a]/80 py-20 md:py-24">
             <Container className="max-w-[1400px]">
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
@@ -248,7 +248,7 @@ export const Portfolio = () => {
                                     onClick={() => openProject(app.folder)}
                                     className="group block w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-[#141b2d] text-left shadow-[0_6px_28px_rgba(0,0,0,0.35)] transition-all hover:-translate-y-1 hover:border-violet-400/35"
                                 >
-                                    <div className="relative h-56 overflow-hidden">
+                                    <div className="relative h-60 overflow-hidden md:h-64">
                                         {previewImage ? (
                                             <>
                                                 <Image

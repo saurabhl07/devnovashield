@@ -88,6 +88,7 @@
   --ns-purple: #a78bfa;
   --ns-purple-deep: #7c3aed;
   --ns-violet: #8b5cf6;
+  --ns-cyan: #22d3ee;
   --ns-border: rgba(139, 92, 246, 0.15);
 }
 
@@ -119,7 +120,17 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 

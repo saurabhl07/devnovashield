@@ -2,20 +2,21 @@
 
 import { Container } from "@/components/ui/container";
 import { motion } from "framer-motion";
+import { ClipboardCheck, Gauge, Target } from "lucide-react";
 
 const features = [
     {
-        icon: "🎯",
+        icon: Target,
         title: "Clarity first",
         description: "Fixed milestones, visible backlog, and decisions documented — so build stays aligned.",
     },
     {
-        icon: "📋",
+        icon: ClipboardCheck,
         title: "Product thinking",
         description: "We optimize for outcomes, not ticket volume — scope that respects your runway.",
     },
     {
-        icon: "⚡",
+        icon: Gauge,
         title: "Velocity with quality",
         description: "Automated checks, previews, and reviews so speed doesn’t trade off reliability.",
     },
@@ -49,9 +50,11 @@ export const WhyChoose = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.08 }}
-                            className="rounded-2xl border border-white/[0.08] bg-[#141b2d] p-8 text-center hover:border-violet-500/30 transition-colors"
+                            className="group rounded-2xl border border-white/[0.06] bg-gradient-to-b from-white/[0.045] to-transparent p-8 text-center transition-all hover:-translate-y-1 hover:border-violet-400/25"
                         >
-                            <div className="text-4xl mb-4">{f.icon}</div>
+                            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/10 text-violet-300 transition-colors group-hover:bg-violet-500/15">
+                                <f.icon className="h-6 w-6" aria-hidden />
+                            </div>
                             <h4 className="text-lg font-bold text-white">{f.title}</h4>
                             <p className="mt-3 text-sm text-[#a8b2d1] leading-relaxed">{f.description}</p>
                         </motion.div>
