@@ -20,9 +20,9 @@ const useCases = [
         icon: "📈",
     },
     {
-        title: "Hand off cleanly",
-        description: "Documentation, repos, and DX so your internal team owns the next chapter.",
-        icon: "🤝",
+        title: "Automate operations",
+        description: "Custom AI workflows that connect your tools, reduce repetitive work, and preserve human oversight.",
+        icon: "🤖",
     },
 ];
 

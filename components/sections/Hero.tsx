@@ -9,8 +9,8 @@ import { ArrowRight } from "lucide-react";
 
 const trust = [
     "Idea-to-MVP playbooks",
+    "Custom AI automation",
     "Founder-friendly engagement",
-    "Purple-stack design system",
     "Built alongside NovaShield",
 ];
 
@@ -43,8 +43,8 @@ export const Hero = () => {
                         </h1>
 
                         <p className="mt-5 text-lg text-[#a8b2d1] max-w-xl leading-relaxed">
-                            Discovery workshops · solution architecture · MVP engineering · developer
-                            experience. dev.nova is where your roadmap becomes working software.
+                            Discovery workshops · custom AI automation · solution architecture · MVP
+                            engineering. dev.nova is where your workflow becomes working software.
                         </p>
 
                         <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">

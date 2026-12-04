@@ -8,9 +8,11 @@ export const metadata: Metadata = {
     template: "%s | dev.nova",
   },
   description:
-    "A NovaShield child studio for development products, MVPs, and idea building — from discovery to shipped software.",
+    "A NovaShield child studio for custom AI automation, development products, MVPs, and idea building — from discovery to shipped software.",
   keywords: [
     "MVP development",
+    "AI automation development",
+    "custom AI agents",
     "product development",
     "software development Pune",
     "startup engineering",
@@ -22,12 +24,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "dev.nova",
     title: "dev.nova — Product & idea development",
-    description: "From product discovery and architecture to production-ready software.",
+    description: "Custom AI automation, product discovery, architecture, and production-ready software.",
   },
   twitter: {
     card: "summary",
     title: "dev.nova — Product & idea development",
-    description: "From product discovery and architecture to production-ready software.",
+    description: "Custom AI automation, product discovery, architecture, and production-ready software.",
   },
   robots: { index: true, follow: true },
 };

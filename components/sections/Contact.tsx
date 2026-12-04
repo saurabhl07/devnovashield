@@ -71,9 +71,8 @@ export const Contact = () => {
                         </span>
                         <h2 className="mt-3 text-3xl md:text-4xl font-bold text-white">Contact us</h2>
                         <p className="mt-4 text-[#a8b2d1] leading-relaxed max-w-md">
-                            Have a product idea or need a build partner? We typically reply within one business
-                            day. dev.nova focuses on development products and idea building — tell us what
-                            you&apos;re aiming to ship.
+                            Have a product idea, a repetitive workflow, or an AI automation requirement? We
+                            typically reply within one business day. Tell us what you want to build or improve.
                         </p>
 
                         <div className="mt-10 space-y-6">
@@ -224,7 +223,7 @@ export const Contact = () => {
                                     required
                                     rows={4}
                                     className={cn(inputClass, "min-h-[120px] resize-y")}
-                                    placeholder="Tell us about your development needs."
+                                    placeholder="Describe your product, workflow, or AI automation requirement."
                                     value={formData.message}
                                     onChange={handleInputChange}
                                 />

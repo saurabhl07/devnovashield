@@ -2,26 +2,26 @@
 
 import { Container } from "@/components/ui/container";
 import { motion } from "framer-motion";
-import { Bot, Layers, Zap, Wallet } from "lucide-react";
+import { Bot, Layers, ShieldCheck, Zap } from "lucide-react";
 
 const pillars = [
     {
         icon: Layers,
-        title: "Reuse, don’t restart",
+        title: "Designed around your workflow",
         description:
-            "We use AI to map your goals to proven modules and internal libraries — less greenfield typing, more value per week.",
+            "We map the people, decisions, data, and exceptions in your current process before choosing what AI should automate.",
     },
     {
         icon: Zap,
-        title: "Faster to market",
+        title: "Connected across your tools",
         description:
-            "Accelerated scaffolding, reviews, and refactors mean your users see working software sooner, without cutting quality.",
+            "Automations can connect your CRM, support desk, documents, email, internal systems, and third-party APIs.",
     },
     {
-        icon: Wallet,
-        title: "Leaner cost curve",
+        icon: ShieldCheck,
+        title: "Controlled and production-ready",
         description:
-            "Fewer duplicate efforts and smarter automation keep delivery efficient — you pay for outcomes, not repeated wheel-spinning.",
+            "Human approvals, audit trails, permissions, monitoring, and secure fallbacks keep important decisions under control.",
     },
 ];
 
@@ -45,26 +45,26 @@ export const AiFirstApproach = () => {
                     >
                         <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-sm font-medium text-violet-200/95">
                             <Bot className="h-4 w-4 shrink-0" aria-hidden />
-                            AI-first development company
+                            Custom AI automation
                         </div>
 
                         <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-[2.35rem] leading-[1.15]">
-                            How we build makes us{" "}
+                            AI automation built around{" "}
                             <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
-                                faster and cheaper
+                                your business
                             </span>
                         </h2>
 
                         <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#a8b2d1]">
-                            We put AI at the center of delivery — not as a gimmick, but as leverage. It helps us
-                            reutilise existing code, patterns, and components so your product moves from idea to
-                            shipped software in less time and with a leaner budget.
+                            Every business works differently. We design AI-powered workflows, agents, and
+                            internal copilots around your team&apos;s actual requirements instead of forcing a
+                            generic automation template onto your process.
                         </p>
 
                         <p className="mt-4 max-w-xl text-base leading-relaxed text-[#a8b2d1]/90">
-                            You get the same rigor on architecture and security (we sit next to NovaShield),
-                            with a workflow built for speed: intelligent reuse, automated checks, and human-led
-                            decisions where it matters.
+                            From document processing and support triage to reporting, lead operations, and
+                            knowledge assistants, we integrate AI where it creates measurable value while
+                            keeping people in control where judgment matters.
                         </p>
                     </motion.div>
 

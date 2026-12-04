@@ -22,6 +22,14 @@ const services = [
         icon: "⚙️",
     },
     {
+        id: "ai-automation",
+        title: "AI automation & agents",
+        description:
+            "Custom workflows, copilots, and intelligent agents designed around your processes, data, tools, and approval rules.",
+        tag: "AI Systems",
+        icon: "🤖",
+    },
+    {
         id: "platform",
         title: "Platform & integrations",
         description:
@@ -59,7 +67,7 @@ export const Services = () => {
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3">
                     {services.map((service, index) => (
                         <motion.article
                             key={service.id}
