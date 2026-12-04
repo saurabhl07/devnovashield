@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 
 type PortfolioApp = {
+    kind: "app" | "website";
     name: string;
     folder: string;
     category: string;
@@ -17,11 +18,13 @@ type PortfolioApp = {
     highlights: string[];
     stack: string[];
     images: string[];
-    storeUrl?: string;
+    externalUrl?: string;
+    externalLabel?: string;
 };
 
 const portfolioApps: PortfolioApp[] = [
     {
+        kind: "app",
         name: "FynX",
         folder: "fynX",
         category: "Crypto news application",
@@ -39,6 +42,7 @@ const portfolioApps: PortfolioApp[] = [
         ],
     },
     {
+        kind: "app",
         name: "Pettoo.",
         folder: "pettoo",
         category: "Pet ecommerce application",
@@ -55,6 +59,7 @@ const portfolioApps: PortfolioApp[] = [
         ],
     },
     {
+        kind: "app",
         name: "Equinox Application",
         folder: "equinox",
         category: "SEBI-registered RA analysis tool",
@@ -71,6 +76,7 @@ const portfolioApps: PortfolioApp[] = [
         ],
     },
     {
+        kind: "app",
         name: "Dristi Fashions",
         folder: "dristi",
         category: "Fashion ecommerce application",
@@ -87,7 +93,38 @@ const portfolioApps: PortfolioApp[] = [
             "/portfolio/dristi/04.png",
             "/portfolio/dristi/05.png",
         ],
-        storeUrl: "https://play.google.com/store/apps/details?id=com.dristifashions.app",
+        externalUrl: "https://play.google.com/store/apps/details?id=com.dristifashions.app",
+        externalLabel: "View on Google Play",
+    },
+    {
+        kind: "website",
+        name: "CNT Academy",
+        folder: "cntacademy",
+        category: "Trading education platform",
+        summary:
+            "A structured learning website for practical trading courses, stock-market education, programs, and mentorship.",
+        accent: "from-amber-300 via-emerald-400 to-cyan-500",
+        badge: "Education Website",
+        highlights: ["Course discovery", "Programs & mentorship", "Responsive learning experience"],
+        stack: ["Web Platform", "Education", "Responsive UX", "Course Discovery"],
+        images: ["/portfolio/cntacademy/desktop.png"],
+        externalUrl: "https://cntacademy.com/",
+        externalLabel: "Visit live website",
+    },
+    {
+        kind: "website",
+        name: "Equinox Research",
+        folder: "equinox-web",
+        category: "Financial advisory platform",
+        summary:
+            "A professional advisory website bringing together investor education, communities, research services, and client access.",
+        accent: "from-emerald-500 via-teal-700 to-amber-400",
+        badge: "Advisory Website",
+        highlights: ["Advisory information", "Courses & communities", "Client-focused responsive UX"],
+        stack: ["Web Platform", "Fintech", "Responsive UX", "Client Portal"],
+        images: ["/portfolio/equinox-web/desktop.png"],
+        externalUrl: "https://www.equinoxresearch.in/",
+        externalLabel: "Visit live website",
     },
 ];
 
@@ -109,6 +146,7 @@ const modernStack = [
 ];
 
 export const Portfolio = () => {
+    const [activeKind, setActiveKind] = useState<PortfolioApp["kind"]>("app");
     const [activeFolder, setActiveFolder] = useState<string | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
 
@@ -118,6 +156,7 @@ export const Portfolio = () => {
     );
 
     const activeImages = activeApp?.images ?? [];
+    const visibleProjects = portfolioApps.filter((app) => app.kind === activeKind);
 
     const openProject = (folder: string) => {
         setActiveFolder(folder);
@@ -156,16 +195,42 @@ export const Portfolio = () => {
                         Developer team portfolio
                     </span>
                     <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">
-                        Clickable product demos with real project visuals
+                        Products and websites built for real users
                     </h2>
                     <p className="mt-3 text-base text-[#a8b2d1] md:text-lg">
-                        Each portfolio card opens a fast, optimized visual gallery with screenshots
-                        from the product build.
+                        Explore mobile products and live web experiences through fast, optimized
+                        project previews.
                     </p>
                 </motion.div>
 
+                <div
+                    className="mx-auto mb-8 flex w-fit rounded-full border border-white/10 bg-white/[0.04] p-1"
+                    role="tablist"
+                    aria-label="Portfolio type"
+                >
+                    {(["app", "website"] as const).map((kind) => (
+                        <button
+                            key={kind}
+                            type="button"
+                            role="tab"
+                            aria-selected={activeKind === kind}
+                            onClick={() => {
+                                setActiveKind(kind);
+                                closeProject();
+                            }}
+                            className={`rounded-full px-6 py-2.5 text-sm font-semibold capitalize transition-colors ${
+                                activeKind === kind
+                                    ? "bg-violet-500 text-white shadow-lg shadow-violet-950/30"
+                                    : "text-[#a8b2d1] hover:text-white"
+                            }`}
+                        >
+                            {kind === "app" ? "Apps" : "Websites"}
+                        </button>
+                    ))}
+                </div>
+
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-                    {portfolioApps.map((app, index) => {
+                    {visibleProjects.map((app, index) => {
                         const images = app.images;
                         const previewImage = images[0];
 
@@ -176,6 +241,7 @@ export const Portfolio = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.08 }}
+                                className={app.kind === "website" ? "xl:col-span-2" : undefined}
                             >
                                 <button
                                     type="button"
@@ -190,7 +256,7 @@ export const Portfolio = () => {
                                                     alt={`${app.name} preview`}
                                                     fill
                                                     sizes="(max-width: 768px) 100vw, 33vw"
-                                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e27] via-[#0a0e27]/30 to-transparent" />
                                             </>
@@ -218,7 +284,9 @@ export const Portfolio = () => {
                                             </h3>
                                             <p className="mt-2 text-sm text-white/80">
                                                 {images.length > 0
-                                                    ? `${images.length} screenshot${images.length > 1 ? "s" : ""} available`
+                                                    ? app.kind === "website"
+                                                        ? "Live website preview"
+                                                        : `${images.length} screenshot${images.length > 1 ? "s" : ""} available`
                                                     : `Drop images into assets/${app.folder}`}
                                             </p>
                                         </div>
@@ -382,14 +450,14 @@ export const Portfolio = () => {
                                     ))}
                                 </div>
 
-                                {activeApp.storeUrl ? (
+                                {activeApp.externalUrl ? (
                                     <Link
-                                        href={activeApp.storeUrl}
+                                        href={activeApp.externalUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-sm font-semibold text-violet-100 transition-colors hover:border-violet-300/60 hover:bg-violet-500/20"
                                     >
-                                        View on Google Play
+                                        {activeApp.externalLabel ?? "Visit project"}
                                         <ExternalLink className="h-4 w-4" />
                                     </Link>
                                 ) : null}
