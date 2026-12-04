@@ -4,7 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { AiFirstApproach } from "@/components/sections/AiFirstApproach";
 import { Services } from "@/components/sections/Services";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { DevPipelineDashboard } from "@/components/sections/DevPipelineDashboard";
+import { DeliveryProcess } from "@/components/sections/DeliveryProcess";
 import { Stats } from "@/components/sections/Stats";
 import { UseCases } from "@/components/sections/UseCases";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -24,7 +24,7 @@ export default function Home() {
                 <AiFirstApproach />
                 <Services />
                 <Portfolio />
-                <DevPipelineDashboard />
+                <DeliveryProcess />
                 <Stats />
                 <UseCases />
                 <Testimonials />

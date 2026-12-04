@@ -13,7 +13,7 @@ const navItems = [
     { name: "AI-first", href: "/#ai-first" },
     { name: "Services", href: "/#summary" },
     { name: "Portfolio", href: "/#portfolio" },
-    { name: "Dashboard", href: "/#dashboard" },
+    { name: "Process", href: "/#delivery" },
     { name: "Use cases", href: "/#use-cases" },
     { name: "Stories", href: "/#testimonials" },
     { name: "Why dev.nova", href: "/#why-choose" },

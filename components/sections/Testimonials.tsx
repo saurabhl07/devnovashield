@@ -6,15 +6,15 @@ import { motion } from "framer-motion";
 const testimonials = [
     {
         text: "dev.nova took us from a slide deck to a working MVP in weeks — clear scope, weekly cuts, and no surprises.",
-        initials: "AK",
-        name: "Ananya K.",
-        role: "Product lead, B2B SaaS",
+        initials: "VB",
+        name: "Vikash B",
+        role: "Client",
     },
     {
         text: "The handoff was exceptional: runbooks, repos, and a CI pipeline our engineers picked up immediately.",
-        initials: "RJ",
-        name: "Rahul J.",
-        role: "Engineering manager",
+        initials: "PR",
+        name: "Pankaj R",
+        role: "Client",
     },
 ];
 

@@ -10,7 +10,7 @@ const footerLinks = {
         { name: "Developer experience", href: "/#summary" },
     ],
     company: [
-        { name: "Live dashboard", href: "/#dashboard" },
+        { name: "How we deliver", href: "/#delivery" },
         { name: "Use cases", href: "/#use-cases" },
         { name: "Client stories", href: "/#testimonials" },
         { name: "Why dev.nova", href: "/#why-choose" },
