@@ -13,7 +13,7 @@ import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
     return (
-        <main className="min-h-screen overflow-x-hidden selection:bg-violet-500/30 bg-[#0a0e27] text-white">
+        <main id="main-content" className="min-h-screen overflow-x-hidden selection:bg-violet-500/30 bg-[#0a0e27] text-white">
             <Navbar />
 
             <div className="flex w-full flex-col">

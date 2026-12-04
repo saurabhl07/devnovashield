@@ -23,7 +23,7 @@ export const About = () => {
                             Defying Limits with AI.
                         </h2>
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            NovaAI is the flagship initiative of Antigravity, dedicated to pushing the boundaries of what's possible with Generative Artificial Intelligence. We don't just build software; we architect intelligent systems that think, learn, and evolve.
+                            dev.nova is NovaShield&apos;s product studio, focused on turning strong ideas into dependable software. We don&apos;t stop at prototypes; we design systems that can be operated, extended, and trusted in production.
                         </p>
 
                         <div className="space-y-4">

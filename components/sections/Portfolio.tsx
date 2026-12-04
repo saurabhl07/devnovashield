@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
@@ -15,6 +16,7 @@ type PortfolioApp = {
     badge: string;
     highlights: string[];
     stack: string[];
+    images: string[];
 };
 
 const portfolioApps: PortfolioApp[] = [
@@ -28,6 +30,12 @@ const portfolioApps: PortfolioApp[] = [
         badge: "Web + Mobile",
         highlights: ["Live news aggregation", "Watchlists & alerts", "Clean investor UX"],
         stack: ["React", "TypeScript", "Flutter", "Kafka", "Docker", "Node.js", "PostgreSQL"],
+        images: [
+            "/portfolio/fynx/01.png",
+            "/portfolio/fynx/02.png",
+            "/portfolio/fynx/03.png",
+            "/portfolio/fynx/04.png",
+        ],
     },
     {
         name: "Pettoo.",
@@ -39,6 +47,11 @@ const portfolioApps: PortfolioApp[] = [
         badge: "Commerce Platform",
         highlights: ["Catalog & cart flows", "Inventory sync", "Order management"],
         stack: ["React", "TypeScript", "Java", "Docker", "Redis", "MySQL", "REST APIs"],
+        images: [
+            "/portfolio/pettoo/01.png",
+            "/portfolio/pettoo/02.png",
+            "/portfolio/pettoo/03.png",
+        ],
     },
     {
         name: "Equinox Application",
@@ -50,6 +63,11 @@ const portfolioApps: PortfolioApp[] = [
         badge: "Fintech Intelligence",
         highlights: ["Research dashboards", "Signal analysis", "Compliance-friendly reports"],
         stack: ["Java", "TypeScript", "React", "Kafka", "Docker", "Python", "AWS"],
+        images: [
+            "/portfolio/equinox/01.jpg",
+            "/portfolio/equinox/02.jpg",
+            "/portfolio/equinox/03.jpg",
+        ],
     },
 ];
 
@@ -71,77 +89,17 @@ const modernStack = [
 ];
 
 export const Portfolio = () => {
-    const [imagesByFolder, setImagesByFolder] = useState<Record<string, string[]>>({});
     const [activeFolder, setActiveFolder] = useState<string | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
-    const allFoldersLoadedRef = useRef(false);
-
-    const loadImages = useCallback(async () => {
-        const results = await Promise.all(
-            portfolioApps.map(async (app) => {
-                try {
-                    const response = await fetch(`/api/portfolio-images?folder=${app.folder}`, {
-                        cache: "no-store",
-                    });
-                    if (!response.ok) {
-                        return [app.folder, []] as const;
-                    }
-
-                    const data = (await response.json()) as { images?: string[] };
-                    return [app.folder, data.images ?? []] as const;
-                } catch {
-                    return [app.folder, []] as const;
-                }
-            })
-        );
-
-        const nextImagesByFolder = Object.fromEntries(results);
-        allFoldersLoadedRef.current = portfolioApps.every(
-            (app) => (nextImagesByFolder[app.folder] ?? []).length > 0
-        );
-        setImagesByFolder(nextImagesByFolder);
-    }, []);
-
-    useEffect(() => {
-        let isMounted = true;
-        const refreshImages = async () => {
-            if (!isMounted) {
-                return;
-            }
-            await loadImages();
-        };
-
-        void refreshImages();
-
-        const intervalId = window.setInterval(() => {
-            if (allFoldersLoadedRef.current) {
-                return;
-            }
-            void refreshImages();
-        }, 5000);
-
-        const handleFocus = () => {
-            void refreshImages();
-        };
-
-        window.addEventListener("focus", handleFocus);
-
-        return () => {
-            isMounted = false;
-            window.clearInterval(intervalId);
-            window.removeEventListener("focus", handleFocus);
-        };
-    }, [loadImages]);
 
     const activeApp = useMemo(
         () => portfolioApps.find((app) => app.folder === activeFolder) ?? null,
         [activeFolder]
     );
 
-    const activeImages = activeFolder ? imagesByFolder[activeFolder] ?? [] : [];
+    const activeImages = activeApp?.images ?? [];
 
     const openProject = (folder: string) => {
-        void loadImages();
         setActiveFolder(folder);
         setActiveIndex(0);
     };
@@ -181,14 +139,14 @@ export const Portfolio = () => {
                         Clickable product demos with real project visuals
                     </h2>
                     <p className="mt-3 text-base text-[#a8b2d1] md:text-lg">
-                        Each portfolio card opens a visual project gallery and automatically pulls
-                        screenshots from your asset folders as soon as you add them.
+                        Each portfolio card opens a fast, optimized visual gallery with screenshots
+                        from the product build.
                     </p>
                 </motion.div>
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                     {portfolioApps.map((app, index) => {
-                        const images = imagesByFolder[app.folder] ?? [];
+                        const images = app.images;
                         const previewImage = images[0];
 
                         return (
@@ -207,10 +165,12 @@ export const Portfolio = () => {
                                     <div className="relative h-56 overflow-hidden">
                                         {previewImage ? (
                                             <>
-                                                <img
+                                                <Image
                                                     src={previewImage}
                                                     alt={`${app.name} preview`}
-                                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e27] via-[#0a0e27]/30 to-transparent" />
                                             </>
@@ -331,10 +291,12 @@ export const Portfolio = () => {
                             <div className="relative min-h-[320px] bg-[#050814]">
                                 {activeImages.length > 0 ? (
                                     <>
-                                        <img
+                                        <Image
                                             src={activeImages[activeIndex]}
                                             alt={`${activeApp.name} screenshot ${activeIndex + 1}`}
-                                            className="h-full max-h-[70vh] w-full object-contain"
+                                            fill
+                                            sizes="(max-width: 1024px) 100vw, 65vw"
+                                            className="object-contain"
                                         />
                                         {activeImages.length > 1 ? (
                                             <>
@@ -405,16 +367,18 @@ export const Portfolio = () => {
                                                 key={image}
                                                 type="button"
                                                 onClick={() => setActiveIndex(imageIndex)}
-                                                className={`overflow-hidden rounded-2xl border ${
+                                                className={`relative h-20 overflow-hidden rounded-2xl border ${
                                                     imageIndex === activeIndex
                                                         ? "border-violet-400/60"
                                                         : "border-white/10"
                                                 }`}
                                             >
-                                                <img
+                                                <Image
                                                     src={image}
                                                     alt={`${activeApp.name} thumbnail ${imageIndex + 1}`}
-                                                    className="h-20 w-full object-cover"
+                                                    fill
+                                                    sizes="160px"
+                                                    className="object-cover"
                                                 />
                                             </button>
                                         ))}

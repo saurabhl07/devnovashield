@@ -1,17 +1,35 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "dev.nova — Product & idea development",
+  metadataBase: new URL("https://dev.novashield.in"),
+  title: {
+    default: "dev.nova — Product & idea development",
+    template: "%s | dev.nova",
+  },
   description:
     "A NovaShield child studio for development products, MVPs, and idea building — from discovery to shipped software.",
+  keywords: [
+    "MVP development",
+    "product development",
+    "software development Pune",
+    "startup engineering",
+    "dev.nova",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "dev.nova",
+    title: "dev.nova — Product & idea development",
+    description: "From product discovery and architecture to production-ready software.",
+  },
+  twitter: {
+    card: "summary",
+    title: "dev.nova — Product & idea development",
+    description: "From product discovery and architecture to production-ready software.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -21,12 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-[#0a0e27] font-sans antialiased text-white",
-          outfit.variable
-        )}
-      >
+      <body className="min-h-screen bg-[#0a0e27] font-sans antialiased text-white">
         {children}
       </body>
     </html>

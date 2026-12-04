@@ -4,21 +4,21 @@ import { Code2 } from "lucide-react";
 
 const footerLinks = {
     services: [
-        { name: "Discovery & PRDs", href: "#summary" },
-        { name: "MVP build", href: "#summary" },
-        { name: "Platform & APIs", href: "#summary" },
-        { name: "Developer experience", href: "#summary" },
+        { name: "Discovery & PRDs", href: "/#summary" },
+        { name: "MVP build", href: "/#summary" },
+        { name: "Platform & APIs", href: "/#summary" },
+        { name: "Developer experience", href: "/#summary" },
     ],
     company: [
-        { name: "Live dashboard", href: "#dashboard" },
-        { name: "Use cases", href: "#use-cases" },
-        { name: "Client stories", href: "#testimonials" },
-        { name: "Why dev.nova", href: "#why-choose" },
-        { name: "Contact", href: "#contact" },
+        { name: "Live dashboard", href: "/#dashboard" },
+        { name: "Use cases", href: "/#use-cases" },
+        { name: "Client stories", href: "/#testimonials" },
+        { name: "Why dev.nova", href: "/#why-choose" },
+        { name: "Contact", href: "/#contact" },
     ],
     legal: [
-        { name: "Privacy Policy", href: "#" },
-        { name: "Terms of Service", href: "#" },
+        { name: "Privacy Policy", href: "/privacy" },
+        { name: "Terms of Service", href: "/terms" },
     ],
 };
 

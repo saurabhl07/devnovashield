@@ -10,14 +10,14 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
     { name: "Home", href: "/" },
-    { name: "AI-first", href: "#ai-first" },
-    { name: "Services", href: "#summary" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Dashboard", href: "#dashboard" },
-    { name: "Use cases", href: "#use-cases" },
-    { name: "Stories", href: "#testimonials" },
-    { name: "Why dev.nova", href: "#why-choose" },
-    { name: "Contact", href: "#contact" },
+    { name: "AI-first", href: "/#ai-first" },
+    { name: "Services", href: "/#summary" },
+    { name: "Portfolio", href: "/#portfolio" },
+    { name: "Dashboard", href: "/#dashboard" },
+    { name: "Use cases", href: "/#use-cases" },
+    { name: "Stories", href: "/#testimonials" },
+    { name: "Why dev.nova", href: "/#why-choose" },
+    { name: "Contact", href: "/#contact" },
 ];
 
 export const Navbar = () => {
@@ -31,14 +31,16 @@ export const Navbar = () => {
     }, []);
 
     return (
-        <header
-            className={cn(
-                "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
-                isScrolled
-                    ? "border-violet-500/15 bg-[#0a0e27]/95 shadow-lg shadow-black/20 backdrop-blur-md"
-                    : "border-transparent bg-[#0a0e27]/80 backdrop-blur-sm"
-            )}
-        >
+        <>
+            <a href="#main-content" className="skip-link">Skip to main content</a>
+            <header
+                className={cn(
+                    "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
+                    isScrolled
+                        ? "border-violet-500/15 bg-[#0a0e27]/95 shadow-lg shadow-black/20 backdrop-blur-md"
+                        : "border-transparent bg-[#0a0e27]/80 backdrop-blur-sm"
+                )}
+            >
             <Container className="max-w-[1400px]">
                 <div className="flex h-16 md:h-[72px] items-center justify-between">
                     <Link href="/" className="group flex items-center gap-3">
@@ -61,7 +63,7 @@ export const Navbar = () => {
                             </Link>
                         ))}
                         <Link
-                            href="#contact"
+                            href="/#contact"
                             className={cn(buttonVariants({ variant: "premium", size: "sm" }), "px-5")}
                         >
                             Get started
@@ -103,7 +105,7 @@ export const Navbar = () => {
                             ))}
                             <div className="pt-3">
                                 <Link
-                                    href="#contact"
+                                    href="/#contact"
                                     onClick={() => setIsOpen(false)}
                                     className={cn(
                                         buttonVariants({ variant: "premium" }),
@@ -117,6 +119,7 @@ export const Navbar = () => {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </header>
+            </header>
+        </>
     );
 };

@@ -39,7 +39,7 @@ export const Contact = () => {
             const response = await fetch(CONTACT_API, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({ ...formData, source: "dev.novashield.in" }),
             });
 
             if (response.ok) {
@@ -258,6 +258,8 @@ export const Contact = () => {
                                             ? "bg-emerald-500/15 text-emerald-200 border border-emerald-500/25"
                                             : "bg-amber-500/10 text-amber-100 border border-amber-500/25"
                                     )}
+                                    role="status"
+                                    aria-live="polite"
                                 >
                                     {formMessage}
                                 </div>
