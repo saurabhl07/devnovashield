@@ -11,6 +11,9 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyChoose } from "@/components/sections/WhyChoose";
 import { Contact } from "@/components/sections/Contact";
 
+// Render on request so reverse proxies do not retain an obsolete release for a year.
+export const dynamic = "force-dynamic";
+
 export default function Home() {
     return (
         <main id="main-content" className="min-h-screen overflow-x-hidden selection:bg-violet-500/30 bg-[#0a0e27] text-white">

@@ -320,9 +320,11 @@ export const Portfolio = () => {
                                         ) : null}
                                     </>
                                 ) : (
-                                    <div className="flex h-full min-h-[320px] items-center justify-center p-8 text-center text-[#a8b2d1]">
-                                        Add screenshots to <code className="mx-1 rounded bg-white/5 px-2 py-1 text-white">assets/{activeApp.folder}</code>
-                                        and they will appear here automatically.
+                                    <div className="flex h-full min-h-[320px] flex-col items-center justify-center gap-2 p-8 text-center">
+                                        <p className="text-lg font-semibold text-white">Preview temporarily unavailable</p>
+                                        <p className="max-w-sm text-sm leading-relaxed text-[#a8b2d1]">
+                                            The project details are still available while we restore the visual preview.
+                                        </p>
                                     </div>
                                 )}
                             </div>
