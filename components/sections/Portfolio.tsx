@@ -17,6 +17,7 @@ type PortfolioApp = {
     highlights: string[];
     stack: string[];
     images: string[];
+    storeUrl?: string;
 };
 
 const portfolioApps: PortfolioApp[] = [
@@ -68,6 +69,25 @@ const portfolioApps: PortfolioApp[] = [
             "/portfolio/equinox/02.jpg",
             "/portfolio/equinox/03.jpg",
         ],
+    },
+    {
+        name: "Dristi Fashions",
+        folder: "dristi",
+        category: "Fashion ecommerce application",
+        summary:
+            "A mobile shopping experience for discovering ethnic and western fashion across women’s, men’s, and kids’ collections.",
+        accent: "from-blue-700 via-indigo-800 to-amber-500",
+        badge: "Android Commerce",
+        highlights: ["Family fashion catalog", "Product discovery & filters", "Google Play delivery"],
+        stack: ["Android", "E-commerce", "Mobile UX", "API Integrations"],
+        images: [
+            "/portfolio/dristi/01.png",
+            "/portfolio/dristi/02.png",
+            "/portfolio/dristi/03.png",
+            "/portfolio/dristi/04.png",
+            "/portfolio/dristi/05.png",
+        ],
+        storeUrl: "https://play.google.com/store/apps/details?id=com.dristifashions.app",
     },
 ];
 
@@ -144,7 +164,7 @@ export const Portfolio = () => {
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
                     {portfolioApps.map((app, index) => {
                         const images = app.images;
                         const previewImage = images[0];
@@ -361,6 +381,18 @@ export const Portfolio = () => {
                                         </div>
                                     ))}
                                 </div>
+
+                                {activeApp.storeUrl ? (
+                                    <Link
+                                        href={activeApp.storeUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-sm font-semibold text-violet-100 transition-colors hover:border-violet-300/60 hover:bg-violet-500/20"
+                                    >
+                                        View on Google Play
+                                        <ExternalLink className="h-4 w-4" />
+                                    </Link>
+                                ) : null}
 
                                 {activeImages.length > 1 ? (
                                     <div className="mt-6 grid grid-cols-3 gap-3">
