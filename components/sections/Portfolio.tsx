@@ -97,6 +97,32 @@ const portfolioApps: PortfolioApp[] = [
         externalLabel: "View on Google Play",
     },
     {
+        kind: "app",
+        name: "Chart N Trade Academy",
+        folder: "cnt-academy-app",
+        category: "Trading education application",
+        summary:
+            "A mobile learning platform for trading education, free market videos, structured courses, programs, and expert mentorship.",
+        accent: "from-blue-700 via-indigo-800 to-amber-400",
+        badge: "Android Learning",
+        highlights: [
+            "Free market-learning videos",
+            "Courses & structured programs",
+            "Expert mentorship",
+        ],
+        stack: ["Android", "EdTech", "Video Learning", "Course Platform"],
+        images: [
+            "/portfolio/cnt-academy-app/01.png",
+            "/portfolio/cnt-academy-app/02.png",
+            "/portfolio/cnt-academy-app/03.png",
+            "/portfolio/cnt-academy-app/04.png",
+            "/portfolio/cnt-academy-app/05.png",
+            "/portfolio/cnt-academy-app/06.png",
+        ],
+        externalUrl: "https://play.google.com/store/apps/details?id=com.cntacademy.app",
+        externalLabel: "View on Google Play",
+    },
+    {
         kind: "website",
         name: "CNT Academy",
         folder: "cntacademy",
@@ -229,7 +255,7 @@ export const Portfolio = () => {
                     ))}
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-6">
                     {visibleProjects.map((app, index) => {
                         const images = app.images;
                         const previewImage = images[0];
@@ -241,7 +267,16 @@ export const Portfolio = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.08 }}
-                                className={app.kind === "website" ? "xl:col-span-2" : undefined}
+                                className={
+                                    app.kind === "website"
+                                        ? "xl:col-span-3"
+                                        : `xl:col-span-2 ${
+                                              visibleProjects.length % 3 === 2 &&
+                                              index === visibleProjects.length - 2
+                                                  ? "xl:col-start-2"
+                                                  : ""
+                                          }`
+                                }
                             >
                                 <button
                                     type="button"
