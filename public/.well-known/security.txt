@@ -1,0 +1,5 @@
+Contact: mailto:contact@novashield.in
+Expires: 2027-12-06T23:59:59Z
+Preferred-Languages: en
+Canonical: https://dev.novashield.in/.well-known/security.txt
+Policy: https://www.novashield.in/responsible-disclosure

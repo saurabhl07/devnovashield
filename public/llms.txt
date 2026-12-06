@@ -1,0 +1,42 @@
+# dev.nova by NovaShield
+
+> dev.nova is NovaShield Cybertech LLP's product and software development studio, building custom AI automation, MVPs, websites, mobile applications, APIs, and production-ready digital products.
+
+Base URL: https://dev.novashield.in/
+
+The studio works with founders and businesses from discovery and requirements through solution architecture, interface development, backend engineering, integrations, deployment, and ongoing improvement. Engagements are tailored to client requirements and prioritize maintainable, secure, production-ready systems.
+
+## Capabilities
+
+- Custom AI automation and AI-assisted workflows
+- Product discovery, technical planning, and PRDs
+- MVP and SaaS product engineering
+- Business websites and web applications
+- Android and cross-platform mobile applications
+- Backend systems, APIs, integrations, and databases
+- Deployment, observability, maintenance, and technical improvement
+
+## Portfolio
+
+- [dev.nova portfolio](https://dev.novashield.in/#portfolio): Selected mobile applications, websites, and product work.
+- [CNT Academy](https://cntacademy.com/): Education and learning platform.
+- [Equinox Research](https://www.equinoxresearch.in/): Financial research website.
+- [Dristi Fashions Android application](https://play.google.com/store/apps/details?id=com.dristifashions.app): Fashion commerce mobile application.
+- [CNT Academy Android application](https://play.google.com/store/apps/details?id=com.cntacademy.app): Learning mobile application.
+
+## Process and company
+
+- [Delivery process](https://dev.novashield.in/#delivery): How dev.nova takes projects from discovery to delivery.
+- [Use cases](https://dev.novashield.in/#use-cases): Product and automation use cases.
+- [Client stories](https://dev.novashield.in/#testimonials): Client feedback and project outcomes.
+- [Why dev.nova](https://dev.novashield.in/#why-choose): Delivery principles and differentiators.
+- [Privacy policy](https://dev.novashield.in/privacy): Information-handling practices.
+- [Terms of service](https://dev.novashield.in/terms): Website and enquiry terms.
+- [Parent company — NovaShield Cybertech LLP](https://www.novashield.in/): Cybersecurity testing and consulting.
+
+## Contact
+
+- [Start a project](https://dev.novashield.in/#contact)
+- Email: contact@novashield.in
+- Phone: +91 8308628739
+- Location: Wakad, Pune, India
